@@ -6,27 +6,64 @@ import { useLanguage } from '../../context/LanguageContext'
 
 function FrenchFlag({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 36 24" className={className} aria-hidden="true">
-            <rect width="12" height="24" x="0" y="0" fill="#002395" />
-            <rect width="12" height="24" x="12" y="0" fill="#FFFFFF" />
-            <rect width="12" height="24" x="24" y="0" fill="#ED2939" />
+        <svg viewBox="0 0 48 34" className={className} aria-hidden="true">
+            <defs>
+                <clipPath id="fr-pill-clip">
+                    <rect width="48" height="34" rx="9" ry="9" />
+                </clipPath>
+            </defs>
+            <g clipPath="url(#fr-pill-clip)">
+                <rect width="16" height="34" x="0" y="0" fill="#002654" />
+                <rect width="16" height="34" x="16" y="0" fill="#FFFFFF" />
+                <rect width="16" height="34" x="32" y="0" fill="#CE1126" />
+            </g>
+            <rect
+                x="0.5"
+                y="0.5"
+                width="47"
+                height="33"
+                rx="8.5"
+                ry="8.5"
+                fill="none"
+                stroke="currentColor"
+                className="text-black/10 dark:text-white/15"
+                strokeWidth="1"
+            />
         </svg>
     )
 }
 
 function EnglishFlag({ className }: { className?: string }) {
     return (
-        <svg viewBox="0 0 60 40" className={className} aria-hidden="true">
-            <clipPath id="uk-clip">
-                <rect width="60" height="40" />
-            </clipPath>
-            <g clipPath="url(#uk-clip)">
-                <rect width="60" height="40" fill="#012169" />
-                <path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFFFFF" strokeWidth="8" />
-                <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" strokeWidth="4.5" />
-                <path d="M30,0 V40 M0,20 H60" stroke="#FFFFFF" strokeWidth="13" />
-                <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" strokeWidth="8" />
+        <svg viewBox="0 0 48 34" className={className} aria-hidden="true">
+            <defs>
+                <clipPath id="uk-pill-clip">
+                    <rect width="48" height="34" rx="9" ry="9" />
+                </clipPath>
+            </defs>
+            <g clipPath="url(#uk-pill-clip)">
+                <rect width="48" height="34" fill="#012169" />
+                {/* White diagonals */}
+                <path d="M-4,-2 L52,36 M52,-2 L-4,36" stroke="#FFFFFF" strokeWidth="7" />
+                {/* Red diagonals */}
+                <path d="M-4,-2 L52,36 M52,-2 L-4,36" stroke="#C8102E" strokeWidth="3.5" />
+                {/* White central cross */}
+                <path d="M24,0 V34 M0,17 H48" stroke="#FFFFFF" strokeWidth="11" />
+                {/* Red central cross */}
+                <path d="M24,0 V34 M0,17 H48" stroke="#C8102E" strokeWidth="6.5" />
             </g>
+            <rect
+                x="0.5"
+                y="0.5"
+                width="47"
+                height="33"
+                rx="8.5"
+                ry="8.5"
+                fill="none"
+                stroke="currentColor"
+                className="text-black/10 dark:text-white/15"
+                strokeWidth="1"
+            />
         </svg>
     )
 }
@@ -52,11 +89,11 @@ export function LanguageToggle() {
             <button
                 type="button"
                 onClick={() => setIsOpen(prev => !prev)}
-                className="w-9 h-6 rounded-md overflow-hidden border border-zinc-300/80 dark:border-white/20 shadow-sm hover:scale-105 active:scale-95 transition-transform cursor-pointer flex items-center justify-center"
+                className="w-10 h-7 hover:scale-105 active:scale-95 transition-transform cursor-pointer flex items-center justify-center drop-shadow-sm"
                 aria-label={`Langue actuelle : ${currentLang.label}`}
                 title={currentLang.label}
             >
-                <CurrentFlag className="w-full h-full object-cover" />
+                <CurrentFlag className="w-full h-full" />
             </button>
 
             <motion.div
@@ -64,12 +101,12 @@ export function LanguageToggle() {
                 animate={isOpen ? "open" : "closed"}
                 variants={{
                     open: { opacity: 1, y: 0, pointerEvents: "auto", display: "block" },
-                    closed: { opacity: 0, y: -8, pointerEvents: "none", transitionEnd: { display: "none" } }
+                    closed: { opacity: 0, y: -6, pointerEvents: "none", transitionEnd: { display: "none" } }
                 }}
                 transition={{ duration: 0.18 }}
-                className="absolute top-full left-1/2 -translate-x-1/2 pt-2"
+                className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5"
             >
-                <div className="flex flex-col gap-1.5 rounded-xl p-1.5 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border border-zinc-200 dark:border-white/10 shadow-lg items-center">
+                <div className="flex flex-col gap-2 items-center">
                     {LANGUAGES.filter(l => l.code !== language).map((lang) => {
                         const FlagIcon = lang.Flag
                         return (
@@ -80,11 +117,11 @@ export function LanguageToggle() {
                                     setLanguage(lang.code)
                                     setIsOpen(false)
                                 }}
-                                className="w-9 h-6 rounded-md overflow-hidden border border-zinc-300/80 dark:border-white/20 shadow-sm hover:scale-105 active:scale-95 transition-transform cursor-pointer flex items-center justify-center"
+                                className="w-10 h-7 hover:scale-105 active:scale-95 transition-transform cursor-pointer flex items-center justify-center drop-shadow-md"
                                 aria-label={lang.label}
                                 title={lang.label}
                             >
-                                <FlagIcon className="w-full h-full object-cover" />
+                                <FlagIcon className="w-full h-full" />
                             </button>
                         )
                     })}
