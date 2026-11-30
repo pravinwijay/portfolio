@@ -3,7 +3,7 @@
 import { motion } from 'framer-motion'
 import { useLanguage } from '../../context/LanguageContext'
 import { ParticleGalaxy } from '../ui/ParticleGalaxy'
-import { SiDiscord } from 'react-icons/si'
+import { SiDiscord, SiGithub } from 'react-icons/si'
 
 export function Hero() {
     const { t } = useLanguage()
@@ -31,11 +31,13 @@ export function Hero() {
                     <motion.a
                         href="https://github.com/pravinwijay"
                         target="_blank"
+                        rel="noopener noreferrer"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className="px-6 py-3 bg-zinc-900 dark:bg-white text-white dark:text-black rounded-lg font-medium text-lg hover:bg-zinc-800 dark:hover:bg-white/90 transition-colors w-full sm:w-auto text-center"
+                        className="group px-6 py-3 bg-zinc-900 dark:bg-white text-white dark:text-black rounded-lg font-medium text-lg hover:bg-zinc-800 dark:hover:bg-white/90 transition-all duration-300 w-full sm:w-auto text-center flex items-center justify-center gap-0 hover:gap-2.5"
                     >
-                        {t('hero.ctaGithub')}
+                        <SiGithub className="w-0 h-5 opacity-0 -translate-x-2 group-hover:w-5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 shrink-0" />
+                        <span>{t('hero.ctaGithub')}</span>
                     </motion.a>
                     <div className="flex gap-4 w-full sm:w-auto">
                         <motion.a

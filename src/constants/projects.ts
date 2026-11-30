@@ -16,13 +16,5 @@ export const PROJECTS: Project[] = [
         links: { demo: "#", repo: "https://github.com/pravinwijay/spotify" },
         image: "/images/projects/spotify.png",
         category: "dev"
-    },
-    {
-        title: "Design Patterns JEE",
-        description: "Projet de gestion de collection Pokémon utilisant les technologies Java EE.",
-        tags: ["Java", "JEE", "MySQL"],
-        links: { demo: "#", repo: "https://github.com/pravinwijay/pokemon-jee" },
-        image: "/images/projects/pokemon-jee.png",
-        category: "dev"
     }
 ]
