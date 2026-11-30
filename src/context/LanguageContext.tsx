@@ -17,7 +17,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         // Optional: Check local storage or browser preference
         const savedLang = localStorage.getItem('language') as Language;
-        if (savedLang && ['fr', 'en', 'vi', 'ta', 'zh', 'ar', 'th'].includes(savedLang)) {
+        if (savedLang && ['fr', 'en'].includes(savedLang)) {
             setLanguage(savedLang);
         }
     }, []);

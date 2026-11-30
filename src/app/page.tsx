@@ -24,7 +24,7 @@ function Footer() {
 export default function Home() {
   return (
     <main className="min-h-screen bg-white dark:bg-black transition-colors duration-300 selection:bg-black/10 dark:selection:bg-white/20">
-      <div className="absolute top-6 right-6 z-[60] flex gap-2">
+      <div className="absolute top-6 right-6 z-[60] flex items-center gap-3">
         <LanguageToggle />
         <ModeToggle />
       </div>
