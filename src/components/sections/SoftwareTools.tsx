@@ -90,7 +90,7 @@ export function SoftwareTools() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.25 }}
-                        className="flex flex-wrap justify-center items-start gap-6 md:gap-10 max-w-5xl mx-auto"
+                        className="grid grid-cols-2 sm:grid-cols-5 gap-6 md:gap-8 max-w-5xl mx-auto items-start justify-items-center"
                     >
                         {TOOLS.map((tool, i) => {
                             const isHovered = hoveredId === tool.name
@@ -103,7 +103,7 @@ export function SoftwareTools() {
                                     onMouseEnter={() => setHoveredId(tool.name)}
                                     onMouseLeave={() => setHoveredId(null)}
                                     onClick={() => setHoveredId(prev => (prev === tool.name ? null : tool.name))}
-                                    className="w-36 md:w-44 flex flex-col items-center gap-4 group cursor-pointer select-none"
+                                    className="w-full flex flex-col items-center gap-4 group cursor-pointer select-none"
                                 >
                                     {typeof tool.icon === 'string' ? (
                                         <div className="relative w-12 h-12 md:w-16 md:h-16 grayscale group-hover:grayscale-0 transition-all duration-300">
@@ -156,7 +156,7 @@ export function SoftwareTools() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -10 }}
                         transition={{ duration: 0.25 }}
-                        className="flex flex-wrap justify-center items-start gap-8 md:gap-16 max-w-5xl mx-auto"
+                        className="grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12 max-w-3xl mx-auto items-start justify-items-center"
                     >
                         {hobbies.map((hobby, i) => {
                             const isHovered = hoveredId === hobby.id
@@ -169,7 +169,7 @@ export function SoftwareTools() {
                                     onMouseEnter={() => setHoveredId(hobby.id)}
                                     onMouseLeave={() => setHoveredId(null)}
                                     onClick={() => setHoveredId(prev => (prev === hobby.id ? null : hobby.id))}
-                                    className="relative w-44 md:w-56 flex flex-col items-center gap-4 group cursor-pointer select-none"
+                                    className="relative w-full flex flex-col items-center gap-4 group cursor-pointer select-none"
                                 >
                                     <hobby.icon className={`text-5xl md:text-6xl text-zinc-400 dark:text-zinc-600 transition-colors duration-300 ${hobby.color}`} />
 
