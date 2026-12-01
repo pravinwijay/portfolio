@@ -23,11 +23,6 @@ export function FeatureShowcase() {
         offset: ["start start", "end end"]
     })
 
-    // Reset activeIndex when switching tabs
-    useEffect(() => {
-        setActiveIndex(0)
-    }, [activeProjectTab])
-
     // Map scroll progress to active index when multiple projects exist
     useEffect(() => {
         if (filteredProjects.length <= 1) return;
@@ -161,7 +156,10 @@ export function FeatureShowcase() {
                             <div className="grid grid-cols-2 w-full bg-zinc-100 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-white/10">
                                 <button
                                     type="button"
-                                    onClick={() => setActiveProjectTab('data')}
+                                    onClick={() => {
+                                        setActiveProjectTab('data')
+                                        setActiveIndex(0)
+                                    }}
                                     className={`py-2.5 px-4 text-xs font-bold tracking-wider transition-all cursor-pointer select-none border-r border-zinc-200/80 dark:border-white/10 ${
                                         activeProjectTab === 'data'
                                             ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white'
@@ -172,7 +170,10 @@ export function FeatureShowcase() {
                                 </button>
                                 <button
                                     type="button"
-                                    onClick={() => setActiveProjectTab('dev')}
+                                    onClick={() => {
+                                        setActiveProjectTab('dev')
+                                        setActiveIndex(0)
+                                    }}
                                     className={`py-2.5 px-4 text-xs font-bold tracking-wider transition-all cursor-pointer select-none ${
                                         activeProjectTab === 'dev'
                                             ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white'
@@ -290,7 +291,10 @@ export function FeatureShowcase() {
                                     </p>
                                     <button
                                         type="button"
-                                        onClick={() => setActiveProjectTab('dev')}
+                                        onClick={() => {
+                                            setActiveProjectTab('dev')
+                                            setActiveIndex(0)
+                                        }}
                                         className="px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-semibold hover:opacity-90 transition-opacity cursor-pointer"
                                     >
                                         Découvrir les projets DEV →

@@ -1,44 +1,61 @@
 'use client'
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useSyncExternalStore, ReactNode } from 'react';
 import { translations, Language } from '../data/translations';
 
 type LanguageContextType = {
     language: Language;
     setLanguage: (lang: Language) => void;
-    t: (key: string) => any;
+    t: (key: string) => string;
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-    const [language, setLanguage] = useState<Language>('fr');
+const STORAGE_KEY = 'language';
+const LANGUAGE_EVENT = 'portfolio-language-change';
 
-    useEffect(() => {
-        // Optional: Check local storage or browser preference
-        const savedLang = localStorage.getItem('language') as Language;
-        if (savedLang && ['fr', 'en'].includes(savedLang)) {
-            setLanguage(savedLang);
-        }
-    }, []);
+function subscribeLanguage(callback: () => void) {
+    window.addEventListener('storage', callback);
+    window.addEventListener(LANGUAGE_EVENT, callback);
+    return () => {
+        window.removeEventListener('storage', callback);
+        window.removeEventListener(LANGUAGE_EVENT, callback);
+    };
+}
+
+function getLanguageSnapshot(): Language {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved === 'en' ? 'en' : 'fr';
+}
+
+function getServerLanguageSnapshot(): Language {
+    return 'fr';
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+    const language = useSyncExternalStore(
+        subscribeLanguage,
+        getLanguageSnapshot,
+        getServerLanguageSnapshot
+    );
 
     const handleSetLanguage = (lang: Language) => {
-        setLanguage(lang);
-        localStorage.setItem('language', lang);
+        localStorage.setItem(STORAGE_KEY, lang);
+        window.dispatchEvent(new Event(LANGUAGE_EVENT));
     };
 
-    const t = (path: string) => {
+    const t = (path: string): string => {
         const keys = path.split('.');
-        let current: any = translations[language];
+        let current: unknown = translations[language];
 
         for (const key of keys) {
-            if (current[key] === undefined) {
+            if (typeof current !== 'object' || current === null || !(key in current)) {
                 console.warn(`Translation missing for key: ${path}`);
                 return path;
             }
-            current = current[key];
+            current = (current as Record<string, unknown>)[key];
         }
-        return current;
+        return typeof current === 'string' ? current : path;
     };
 
     return (

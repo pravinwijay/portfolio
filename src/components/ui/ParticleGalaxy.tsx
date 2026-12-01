@@ -35,7 +35,20 @@ export function ParticleGalaxy() {
         window.addEventListener('mousemove', handleMouseMove);
         window.addEventListener('mouseout', handleMouseLeave);
 
-        const particles: any[] = [];
+        interface Particle {
+            angle: number;
+            radius: number;
+            size: number;
+            color: string;
+            speed: number;
+            baseRadius: number;
+            opacity: number;
+            delay: number;
+            xOffset: number;
+            yOffset: number;
+        }
+
+        const particles: Particle[] = [];
         const numParticles = 400;
 
         for (let i = 0; i < numParticles; i++) {
