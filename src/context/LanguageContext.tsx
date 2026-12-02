@@ -1,6 +1,6 @@
 'use client'
 
-import React, { createContext, useContext, useSyncExternalStore, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useSyncExternalStore, ReactNode } from 'react';
 import { translations, Language } from '../data/translations';
 
 type LanguageContextType = {
@@ -38,6 +38,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         getLanguageSnapshot,
         getServerLanguageSnapshot
     );
+
+    useEffect(() => {
+        document.title = language === 'en' ? "Pravin's Portfolio" : "Portfolio de Pravin";
+        document.documentElement.lang = language;
+    }, [language]);
 
     const handleSetLanguage = (lang: Language) => {
         localStorage.setItem(STORAGE_KEY, lang);

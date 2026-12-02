@@ -17,7 +17,7 @@ const SITE_URL = "https://pravinwijay.github.io/portfolio/";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Pravin Wijayasuntharam | Portfolio — Développeur & Data (EFREI Paris)",
+  title: "Portfolio de Pravin",
   description:
     "Portfolio de Pravin Wijayasuntharam (Pravin Wijay), étudiant en Mastère à l'EFREI Paris et alternant Développeur Fullstack & Data chez MAF Assurances.",
   keywords: [
