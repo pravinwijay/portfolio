@@ -273,24 +273,25 @@ export function BentoGrid() {
             >
 
                 {/* About Block - Large */}
-                <motion.div variants={item} className="md:col-span-2 lg:row-span-2 min-w-0 bg-white dark:bg-zinc-900 rounded-3xl p-6 md:p-8 border border-zinc-200 dark:border-white/5 relative overflow-hidden group shadow-sm dark:shadow-none transition-colors min-h-0 lg:min-h-[300px]">
-                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    <h3 className="text-xl md:text-2xl font-semibold text-zinc-900 dark:text-white mb-4">{t('about.aboutTitle')}</h3>
-                    <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base md:text-lg">
+                <motion.div variants={item} className="md:col-span-2 lg:row-span-2 min-w-0 bg-white dark:bg-zinc-900 rounded-3xl p-6 md:p-8 border border-zinc-200 dark:border-white/5 relative overflow-hidden group/card shadow-sm dark:shadow-none transition-colors min-h-0 lg:min-h-[300px]">
+                    <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                    <h3 className="relative z-10 text-xl md:text-2xl font-semibold text-zinc-900 dark:text-white mb-4">{t('about.aboutTitle')}</h3>
+                    <p className="relative z-10 text-zinc-600 dark:text-zinc-400 leading-relaxed text-base md:text-lg">
                         {t('about.aboutText')}
                     </p>
                 </motion.div>
 
                 {/* Tech Stack - Vertical (Browser Window style) */}
-                <motion.div variants={item} className="md:col-span-1 lg:col-span-1 lg:row-span-2 min-w-0 bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-white/5 flex flex-col shadow-sm dark:shadow-none transition-colors min-h-0 lg:min-h-[300px] overflow-hidden">
+                <motion.div variants={item} className="md:col-span-1 lg:col-span-1 lg:row-span-2 min-w-0 bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200 dark:border-white/5 relative flex flex-col shadow-sm dark:shadow-none transition-colors min-h-0 lg:min-h-[300px] overflow-hidden group/card">
+                    <div className="absolute inset-0 bg-gradient-to-br from-sky-500/10 to-indigo-500/10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
                     {/* Browser Tabs (Full width of the card, no 3 dots) */}
-                    <div className="grid grid-cols-2 w-full bg-zinc-100 dark:bg-zinc-800/80 border-b border-zinc-200 dark:border-white/10">
+                    <div className="relative z-10 grid grid-cols-2 w-full bg-zinc-100/80 dark:bg-zinc-800/80 border-b border-zinc-200 dark:border-white/10">
                         <button
                             type="button"
                             onClick={() => setActiveStackTab('data')}
                             className={`py-3 px-4 text-xs font-bold tracking-wider transition-all cursor-pointer select-none border-r border-zinc-200/80 dark:border-white/10 ${
                                 activeStackTab === 'data'
-                                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white'
+                                    ? 'bg-white/90 dark:bg-zinc-900/90 text-zinc-900 dark:text-white'
                                     : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-white/40 dark:hover:bg-zinc-700/40'
                             }`}
                         >
@@ -301,7 +302,7 @@ export function BentoGrid() {
                             onClick={() => setActiveStackTab('dev')}
                             className={`py-3 px-4 text-xs font-bold tracking-wider transition-all cursor-pointer select-none ${
                                 activeStackTab === 'dev'
-                                    ? 'bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white'
+                                    ? 'bg-white/90 dark:bg-zinc-900/90 text-zinc-900 dark:text-white'
                                     : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 hover:bg-white/40 dark:hover:bg-zinc-700/40'
                             }`}
                         >
@@ -310,8 +311,8 @@ export function BentoGrid() {
                     </div>
 
                     {/* URL Bar Section */}
-                    <div className="px-3 py-2 bg-zinc-50 dark:bg-zinc-900 border-b border-zinc-200 dark:border-white/10">
-                        <div className="w-full px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/90 border border-zinc-200/80 dark:border-white/5 text-xs font-medium text-zinc-600 dark:text-zinc-300 flex items-center select-none">
+                    <div className="relative z-10 px-3 py-2 bg-zinc-50/70 dark:bg-zinc-900/60 border-b border-zinc-200 dark:border-white/10">
+                        <div className="w-full px-3 py-1.5 rounded-lg bg-zinc-100/90 dark:bg-zinc-800/80 border border-zinc-200/80 dark:border-white/5 text-xs font-medium text-zinc-600 dark:text-zinc-300 flex items-center select-none">
                             <span className="text-zinc-400 dark:text-zinc-500">{t('about.stackTitle')}/</span>
                             <span className="text-zinc-900 dark:text-white font-semibold">
                                 {activeStackTab === 'data' ? 'Data' : 'Dev'}
@@ -320,7 +321,7 @@ export function BentoGrid() {
                     </div>
 
                     {/* Browser Window Content */}
-                    <div className="p-4 md:p-5 flex-1 bg-white dark:bg-zinc-900">
+                    <div className="relative z-10 p-4 md:p-5 flex-1">
                         <AnimatePresence mode="wait">
                             <motion.ul
                                 key={activeStackTab}
@@ -372,8 +373,9 @@ export function BentoGrid() {
                 </div>
 
                 {/* Experience Block */}
-                <motion.div variants={item} className="md:col-span-2 bg-white dark:bg-zinc-900 rounded-3xl p-6 md:p-8 border border-zinc-200 dark:border-white/5 shadow-sm dark:shadow-none transition-colors">
-                    <h3 className="text-xl md:text-2xl font-semibold text-zinc-900 dark:text-white mb-6 md:mb-8 flex items-center gap-3">
+                <motion.div variants={item} className="md:col-span-2 bg-white dark:bg-zinc-900 rounded-3xl p-6 md:p-8 border border-zinc-200 dark:border-white/5 relative overflow-hidden group/card shadow-sm dark:shadow-none transition-colors">
+                    <div className="absolute inset-0 bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                    <h3 className="relative z-10 text-xl md:text-2xl font-semibold text-zinc-900 dark:text-white mb-6 md:mb-8 flex items-center gap-3">
                         <Briefcase className="w-5 h-5 md:w-6 md:h-6 text-zinc-500" />
                         {t('about.experienceTitle')}
                     </h3>
@@ -382,7 +384,7 @@ export function BentoGrid() {
                         initial="hidden"
                         whileInView="show"
                         viewport={{ once: true }}
-                        className="space-y-6 md:space-y-8 border-l-2 border-zinc-200 dark:border-zinc-800 ml-2 md:ml-3 pl-6 md:pl-8 relative"
+                        className="space-y-6 md:space-y-8 border-l-2 border-zinc-200 dark:border-zinc-800 ml-2 md:ml-3 pl-6 md:pl-8 relative z-10"
                     >
                         {experiences.map((exp, i) => (
                             <motion.div variants={listItem} key={i} className="relative">
@@ -455,8 +457,9 @@ export function BentoGrid() {
                 </motion.div>
 
                 {/* Education Block */}
-                <motion.div variants={item} className="md:col-span-2 bg-white dark:bg-zinc-900 rounded-3xl p-6 md:p-8 border border-zinc-200 dark:border-white/5 shadow-sm dark:shadow-none transition-colors">
-                    <h3 className="text-xl md:text-2xl font-semibold text-zinc-900 dark:text-white mb-6 md:mb-8 flex items-center gap-3">
+                <motion.div variants={item} className="md:col-span-2 bg-white dark:bg-zinc-900 rounded-3xl p-6 md:p-8 border border-zinc-200 dark:border-white/5 relative overflow-hidden group/card shadow-sm dark:shadow-none transition-colors">
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 to-violet-500/10 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                    <h3 className="relative z-10 text-xl md:text-2xl font-semibold text-zinc-900 dark:text-white mb-6 md:mb-8 flex items-center gap-3">
                         <GraduationCap className="w-5 h-5 md:w-6 md:h-6 text-zinc-500" />
                         {t('about.educationTitle')}
                     </h3>
@@ -465,7 +468,7 @@ export function BentoGrid() {
                         initial="hidden"
                         whileInView="show"
                         viewport={{ once: true }}
-                        className="space-y-6 md:space-y-8 border-l-2 border-zinc-200 dark:border-zinc-800 ml-2 md:ml-3 pl-6 md:pl-8 relative"
+                        className="space-y-6 md:space-y-8 border-l-2 border-zinc-200 dark:border-zinc-800 ml-2 md:ml-3 pl-6 md:pl-8 relative z-10"
                     >
                         {education.map((edu, i) => (
                             <motion.div variants={listItem} key={i} className="relative">
